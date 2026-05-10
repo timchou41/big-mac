@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大麥克指數追蹤器 - 掌握美味的價值</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🍔 大麥克指數追蹤器</h1>
+      <p>掌握美味的價值，追蹤全球最經典漢堡的物價變化</p>
+    </header>
+
+    <section class="entry-form">
+      <h2>新增紀錄</h2>
+      <form id="priceForm">
+        <div class="form-group">
+          <label>日期:</label>
+          <input type="text" id="date" placeholder="YYYY-MM-DD (例如: 2024-01-01)" required>
+        </div>
+        <div class="form-group">
+          <label>商品名稱:</label>
+          <input type="text" id="name" value="大麥克" required>
+        </div>
+        <div class="form-group">
+          <label>國家:</label>
+          <input type="text" id="country" list="countryOptions" placeholder="輸入或選擇國家" required>
+          <datalist id="countryOptions">
+            <option value="台灣">
+            <option value="美國">
+            <option value="日本">
+            <option value="韓國">
+          </datalist>
+        </div>
+        <div class="form-group">
+          <label>價格 (TWD):</label>
+          <input type="number" id="price" step="0.1" required>
+        </div>
+        <button type="submit">確認提交</button>
+      </form>
+    </section>
+
+    <section class="display-section">
+      <div class="toolbar">
+        <div class="bun-search-container">
+          <input type="text" id="searchInput" placeholder="🍔 Search The BUN (年份/商品)...">
+        </div>
+      </div>
+
+      <!-- 折線圖容器 -->
+      <div class="chart-container" style="position: relative; height:300px; width:100%; margin-bottom: 40px;">
+        <canvas id="priceChart"></canvas>
+      </div>
+
+      <div class="table-container">
+        <table id="priceTable">
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>國家</th>
+              <th>商品名稱</th>
+              <th>價格 (TWD)</th>
+              <th>趨勢</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- 資料將由 JS 動態插入 -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- 價格小卡片模態框 -->
+  <div id="modal-overlay">
+    <div class="price-card">
+      <button id="close-modal" style="position: absolute; right: 10px; top: 10px; padding: 5px 10px;">X</button>
+      <h3 id="card-date">日期</h3>
+      <div class="amount" id="card-price">$0</div>
+      <p id="card-name">商品名稱</p>
+      <div style="font-size: 0.8rem; margin-top: 20px; color: #666; font-style: italic;">
+        - Authentic Retro Diner Record -
+      </div>
+    </div>
+  </div>
+
+  <script src="/javascripts/main.js"></script>
+</body>
+</html>
+
